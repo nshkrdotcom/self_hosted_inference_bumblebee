@@ -7,13 +7,13 @@ defmodule SelfHostedInferenceBumblebee.QwenSakanaAdaptedTest do
   alias SelfHostedInferenceBumblebee.Adapter
   alias SelfHostedInferenceCore.RouteLogits
 
-  @cases_path "/home/home/p/g/n/trinity_coordinator/examples/fixtures/qwen_router_prompt_eval_cases.json"
-  @snapshot_path "/home/home/p/g/n/trinity_coordinator/examples/fixtures/qwen_router_prompt_eval_logits.json"
+  @cases_path Path.expand("../../trinity_coordinator/examples/fixtures/qwen_router_prompt_eval_cases.json", __DIR__)
+  @snapshot_path Path.expand("../../trinity_coordinator/examples/fixtures/qwen_router_prompt_eval_logits.json", __DIR__)
 
   test "routes all coordinator prompt-eval fixtures through the adapted Qwen/Sakana artifact" do
     artifact_dir =
       System.get_env("TRINITY_ARTIFACT_DIR") ||
-        "/home/home/p/g/n/trinity_coordinator/priv/sakana_trinity/adapted_qwen3_0_6b_layer26"
+        Path.expand("../../trinity_coordinator/priv/sakana_trinity/adapted_qwen3_0_6b_layer26", __DIR__)
 
     adapter = Adapter.qwen_sakana(artifact_dir: artifact_dir, runtime_profile: :cuda_exla)
     assert {:ok, loaded} = SelfHostedInferenceBumblebee.load(adapter)
